@@ -1,3 +1,4 @@
+import type { Christmas2026Data } from '@/lib/bso/christmas2026Neo.js';
 import type { Nursery } from '@/lib/bso/tames/tames.js';
 
 import type { GearSetup } from '@oldschoolgg/gear';
@@ -96,6 +97,7 @@ type BSOUserUpdateInput = {
 
 export type FullUserUpdateInput = Partial<
 	{
+		christmas_2026_neo: Christmas2026Data;
 		blowpipe: IBlowpipeData;
 		slayer_last_task: number;
 		minion_farmingContract: IFarmingContract | null;

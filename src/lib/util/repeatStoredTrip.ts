@@ -158,6 +158,10 @@ const tripHandlers: {
 		commandName: 'm',
 		args: () => ({})
 	},
+	[activity_type_enum.ChristmasDelivery]: {
+		commandName: 'christmas',
+		args: data => ({ deliverpresents: { quantity: data.quantity } })
+	},
 	[activity_type_enum.HalloweenEvent]: {
 		commandName: 'm',
 		args: () => ({})

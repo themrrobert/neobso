@@ -338,6 +338,8 @@ model User {
   minion_hasBought   Boolean   @default(false) @map("minion.hasBought")
   minion_ironman     Boolean   @default(false) @map("minion.ironman")
 
+  christmas_2026_neo Json? @db.JsonB
+
   RSN  String?
   pets Json    @default("{}") @db.Json
 
@@ -1248,6 +1250,7 @@ enum activity_type_enum {
   GuardiansOfTheRift
   TinkeringWorkshop
   HalloweenEvent
+  ChristmasDelivery
   NightmareZone
   ShadesOfMorton
   ShadesOfMortonSacredOil

@@ -1,3 +1,4 @@
+import { christmas2026Candy, christmas2026ChaseItems } from '@/lib/bso/christmas2026NeoItems.js';
 import { BSOItem } from '@/lib/bso/BSOItem.js';
 import { OSB_VIRTUS_IDS } from '@/lib/bso/bsoConstants.js';
 import { allChristmasEvent2024Items, allChristmasEvent2025Items } from '@/lib/bso/collection-log/holiday.js';
@@ -1929,6 +1930,11 @@ export const allCollectionLogs: ICollection = {
 					'Seer',
 					'Festive present'
 				]),
+				counts: false
+			},
+			'Christmas 2026': {
+				alias: ['xmas 2026', 'christmas 2026'],
+				items: [...christmas2026Candy.map(item => item.id), ...christmas2026ChaseItems.map(item => item.id)],
 				counts: false
 			},
 			'Christmas 2024': {

@@ -34,6 +34,7 @@ import { camdozaalFishingTask } from '@/tasks/minions/camdozaalActivity/camdozaa
 import { camdozaalMiningTask } from '@/tasks/minions/camdozaalActivity/camdozaalMiningActivity.js';
 import { camdozaalSmithingTask } from '@/tasks/minions/camdozaalActivity/camdozaalSmithingActivity.js';
 import { castingTask } from '@/tasks/minions/castingActivity.js';
+import { christmasDeliveryTask } from '@/tasks/minions/christmasDeliveryActivity.js';
 import { clueTask } from '@/tasks/minions/clueActivity.js';
 import { collectingTask } from '@/tasks/minions/collectingActivity.js';
 import { colosseumTask } from '@/tasks/minions/colosseumActivity.js';
@@ -183,6 +184,7 @@ export const allTasks: MinionTask[] = [
 	alchingTask,
 	beachCombingTask,
 	castingTask,
+	christmasDeliveryTask,
 	clueTask,
 	collectingTask,
 	constructionTask,

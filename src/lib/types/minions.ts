@@ -55,6 +55,11 @@ export interface ActivityTaskOptionsWithNoChanges extends ActivityTaskOptions {
 		| 'Revenants';
 }
 
+export interface ChristmasDeliveryTaskOptions extends ActivityTaskOptions {
+	type: 'ChristmasDelivery';
+	quantity: number;
+}
+
 export interface BeachCombingActivityTaskOptions extends ActivityTaskOptions {
 	type: 'BeachCombing';
 	minutes?: number;
@@ -742,6 +747,7 @@ export type ActivityTaskData =
 	| ActivityTaskOptionsWithNoChanges
 	| TokkulShopOptions
 	| BuyActivityTaskOptions
+	| ChristmasDeliveryTaskOptions
 	| BeachCombingActivityTaskOptions
 	| BirdhouseActivityTaskOptions
 	| FightCavesActivityTaskOptions

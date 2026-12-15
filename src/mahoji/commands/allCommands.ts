@@ -29,6 +29,7 @@ import { casketCommand } from '@/mahoji/commands/casket.js';
 import { chooseCommand } from '@/mahoji/commands/choose.js';
 import { chopCommand } from '@/mahoji/commands/chop.js';
 import { collectionLogCommand } from '@/mahoji/commands/cl.js';
+import { christmasCommand } from '@/mahoji/commands/christmas.js';
 import { claimCommand } from '@/mahoji/commands/claim.js';
 import { clueCommand } from '@/mahoji/commands/clue.js';
 import { configCommand } from '@/mahoji/commands/config.js';
@@ -101,6 +102,7 @@ export const allCommandsDONTIMPORT: AnyCommand[] = [
 	cookCommand,
 	clueCommand,
 	configCommand,
+	christmasCommand,
 	claimCommand,
 	mCommand,
 	gpCommand,

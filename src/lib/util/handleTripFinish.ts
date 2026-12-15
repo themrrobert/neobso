@@ -1,4 +1,5 @@
 import { tearsOfGuthixIronmanReqs, tearsOfGuthixSkillReqs } from '@/lib/bso/commands/tearsOfGuthixCommand.js';
+import { handleChristmas2026TripFinish } from '@/lib/bso/christmas2026Neo.js';
 import { handleHalloween2026TripFinish } from '@/lib/bso/halloween2026.js';
 import { handleCrateSpawns } from '@/lib/bso/handleCrateSpawns.js';
 import { gods } from '@/lib/bso/minigames/divineDominion.js';
@@ -118,6 +119,12 @@ const tripFinishEffects: TripFinishEffect[] = [
 		fn: async ({ data, messages, user, rng }) => {
 			return triggerRandomEvent(user, data.type, data.duration, messages, rng);
 		}
+	},
+	{
+		name: 'Christmas 2026',
+		fn: async ({ data, rng, user }) => ({
+			contentAppendix: await handleChristmas2026TripFinish({ duration: data.duration, rng, user })
+		})
 	},
 	{
 		name: 'Halloween 2026',

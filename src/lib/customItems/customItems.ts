@@ -5,6 +5,7 @@ import './invention/index.js';
 import './customItemsFancy.js';
 import './farming.js';
 import './pets.js';
+import './christmas2026Neo.js';
 import './fishing.js';
 import './nex.js';
 import './nonCustomChanges.js';
