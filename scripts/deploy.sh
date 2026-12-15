@@ -131,12 +131,8 @@ record "Service stopped: $SERVICE_NAME"
 [[ "$(git branch --show-current)" == "$BOT_BRANCH" ]] || fail 'Branch changed before database update'
 [[ "$(git rev-parse HEAD)" == "$after_pull" ]] || fail 'Commit changed before database update'
 
-if $schema_changed; then
-	pnpm prisma db push
-	record 'Prisma database push complete'
-else
-	record 'Prisma database push skipped: schema unchanged'
-fi
+pnpm prisma db push
+record 'Prisma database push complete'
 
 if $watch; then
 	bash "$SCRIPT_DIR/deploy-watch.sh" &
