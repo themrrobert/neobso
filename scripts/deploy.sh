@@ -13,12 +13,14 @@ source "$SCRIPT_DIR/deploy-config.sh"
 
 backup=true
 watch=false
+skip_shutdown=false
 for argument in "$@"; do
 	case "$argument" in
 		--bk) backup=true ;;
 		--nobk) backup=false ;;
 		--watch) watch=true ;;
 		--no-watch) watch=false ;;
+		--skip-shutdown) skip_shutdown=true ;;
 		*) echo "Unknown option: $argument" >&2; exit 2 ;;
 	esac
 done
@@ -121,12 +123,16 @@ pnpm build:packages
 pnpm build:quick
 record 'Build complete: dependencies installed and Prisma clients generated'
 
-pnpm shutdown
-sleep 112
-sudo systemctl status "$SERVICE_NAME" --no-pager || true
-sleep 5
-service_stopped || fail "Service did not stop cleanly: $(service_state)"
-record "Service stopped: $SERVICE_NAME"
+if $skip_shutdown; then
+	record 'Graceful shutdown skipped'
+else
+	pnpm shutdown
+	sleep 112
+	sudo systemctl status "$SERVICE_NAME" --no-pager || true
+	sleep 5
+	service_stopped || fail "Service did not stop cleanly: $(service_state)"
+	record "Service stopped: $SERVICE_NAME"
+fi
 
 [[ "$(git branch --show-current)" == "$BOT_BRANCH" ]] || fail 'Branch changed before database update'
 [[ "$(git rev-parse HEAD)" == "$after_pull" ]] || fail 'Commit changed before database update'
@@ -141,16 +147,21 @@ fi
 
 err_file="${LOG_DIR}/${BOT_NAME}.err"
 err_before="$(line_count "$err_file")"
-sleep 2
+$skip_shutdown || sleep 2
 resets_before="$(sudo systemctl show "$SERVICE_NAME" --value --property=NRestarts)"
-sudo systemctl start "$SERVICE_NAME"
-record "Service start requested: $SERVICE_NAME"
+if $skip_shutdown; then
+	sudo systemctl restart "$SERVICE_NAME"
+	record "Service restart requested: $SERVICE_NAME"
+else
+	sudo systemctl start "$SERVICE_NAME"
+	record "Service start requested: $SERVICE_NAME"
+fi
 
-sleep 3
+$skip_shutdown || sleep 3
 service_state
 resets_after="$(sudo systemctl show "$SERVICE_NAME" --value --property=NRestarts)"
 if ! service_healthy; then
-	sleep 3
+	$skip_shutdown || sleep 3
 	service_state
 	show_new_errors "$err_before"
 	resets_after="$(sudo systemctl show "$SERVICE_NAME" --value --property=NRestarts)"
