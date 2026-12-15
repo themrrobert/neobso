@@ -2,6 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -z "${NEO_DEPLOY_COPY:-}" ]]; then
+	copy="$(mktemp "$SCRIPT_DIR/.neo-deploy.XXXXXX")"
+	cp -- "${BASH_SOURCE[0]}" "$copy"
+	export NEO_DEPLOY_COPY="$copy"
+	exec bash "$copy" "$@"
+fi
+trap 'rm -f -- "$NEO_DEPLOY_COPY"' EXIT
 source "$SCRIPT_DIR/deploy-config.sh"
 
 backup=true
@@ -66,8 +73,11 @@ echo "cwd:$([[ "$cwd" == "$BOT_PATH" ]] && echo 0 || echo 1); branch:$([[ "$bran
 [[ "$cwd" == "$BOT_PATH" ]] || fail "CWD is $cwd; expected $BOT_PATH"
 [[ "$branch" == "$BOT_BRANCH" ]] || fail "Branch is $branch; expected $BOT_BRANCH"
 $dsn_ok || fail "DATABASE_URL lacks $EXPECTED_APPLICATION_NAME"
+git remote get-url "$BOT_REMOTE" >/dev/null || fail "Git remote not found: $BOT_REMOTE"
 record "Sanity checks passed: bot=$BOT_NAME branch=$BOT_BRANCH path=$BOT_PATH"
 
+git diff --cached --quiet -- scripts/deploy.sh || fail 'Unstage scripts/deploy.sh before deployment'
+git checkout -- scripts/deploy.sh
 tracked_changes="$(git status --porcelain --untracked-files=no)"
 if [[ -n "$tracked_changes" ]]; then
 	preserve="preserve-$(date +%y%m%d%H%M%S)"
@@ -105,12 +115,11 @@ else
 	record 'Backup skipped by --nobk'
 fi
 
-if $schema_changed; then
-	pnpm gen && pnpm build:packages && pnpm build:quick
-else
-	pnpm build:packages && pnpm build:quick
-fi
-record "Build complete: prisma_generate=$schema_changed"
+pnpm install --frozen-lockfile
+pnpm gen
+pnpm build:packages
+pnpm build:quick
+record 'Build complete: dependencies installed and Prisma clients generated'
 
 pnpm shutdown
 sleep 112
