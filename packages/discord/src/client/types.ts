@@ -148,6 +148,7 @@ export interface DiscordClientOptions {
 	initialPresence: { activity: GatewayPresenceUpdateData['activities'][0]; status: PresenceUpdateStatus };
 	defaultAllowedMentions?: APIAllowedMentions;
 	userUsernameFetcher: UserUsernameFetcher;
+	interactionFilter?: (interaction: APIInteraction) => boolean;
 }
 
 export type ValidAPIChannel =

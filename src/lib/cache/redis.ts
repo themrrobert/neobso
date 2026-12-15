@@ -19,7 +19,7 @@ import { isValidDiscordSnowflake, MockedRedis, RedisKeys } from '@oldschoolgg/ut
 import { Redis } from 'ioredis';
 
 import type { Guild, Prisma } from '@/prisma/main.js';
-import { BitField, BOT_TYPE, globalConfig } from '@/lib/constants.js';
+import { BitField, globalConfig } from '@/lib/constants.js';
 import type { RobochimpUser } from '@/lib/roboChimp.js';
 import { makeBadgeString } from '@/lib/util/makeBadgeString.js';
 
@@ -46,7 +46,7 @@ const RATELIMITS: Record<RatelimitType, RatelimitConfig> = {
 	delay_guild_fetch: { windowSeconds: 5 * 60, max: 1 }
 } as const;
 
-const BotKeys = RedisKeys[BOT_TYPE];
+const BotKeys = RedisKeys.NEO;
 const ROBOCHIMP_USER_CACHE_TTL_SECONDS = TTL.Minute * 5;
 const roboChimpBigIntFields = [
 	'id',
@@ -598,7 +598,7 @@ class CacheManager {
 		await this.setJsonWithTTL(
 			BotKeys.WebhookPermissions(permissions.channel_id),
 			permissions,
-			this.jitterTTL(TTL.Day, 10)
+			this.jitterTTL(TTL.Day, 0.1)
 		);
 	}
 

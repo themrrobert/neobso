@@ -27,7 +27,7 @@ export const RedisKeys = {
 		Webhook: (channelId: string): string => `bso:webhook:${channelId}`,
 		WebhookPermissions: (channelId: string): string => `bso:webhook_permissions:${channelId}`
 	},
-	Neo: {
+	NEO: {
 		User: {
 			BadgedUsername: (id: string): string => `neo:user:${id.toString()}:badged_username`,
 			LockStatus: (id: string): string => `neo:user:${id.toString()}:lock_status`,

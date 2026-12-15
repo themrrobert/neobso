@@ -76,7 +76,8 @@ export class DiscordClient extends AsyncEventEmitter<DiscordClientEventsMap> imp
 		initialPresence,
 		isProduction,
 		mainServerId,
-		userUsernameFetcher
+		userUsernameFetcher,
+		interactionFilter
 	}: DiscordClientOptions) {
 		super();
 		this.isProduction = isProduction;
@@ -106,6 +107,7 @@ export class DiscordClient extends AsyncEventEmitter<DiscordClientEventsMap> imp
 					break;
 				}
 				case GatewayDispatchEvents.InteractionCreate: {
+					if (interactionFilter && !interactionFilter(packet.d)) break;
 					this.emit('interactionCreate', packet.d);
 					break;
 				}

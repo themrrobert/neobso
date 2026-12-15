@@ -26,6 +26,7 @@ const client = new OldSchoolBotClient({
 	token: globalConfig.botToken,
 	isProduction: globalConfig.isProduction,
 	mainServerId: globalConfig.supportServerID,
+	interactionFilter: interaction => process.env.PRIVATE !== '1' || interaction.guild_id === '342983479501389826',
 	userUsernameFetcher: async userId => Cache.getBadgedUsername(userId)
 });
 

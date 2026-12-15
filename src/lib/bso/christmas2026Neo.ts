@@ -77,7 +77,7 @@ export async function deliverChristmas2026Presents({
 			continue;
 		}
 		loot.add(rng.pick(candies).id);
-		if (rng.roll(700)) loot.add('Smokey');
+		if (rng.roll(400)) loot.add('Smokey');
 		if (rng.roll(50)) loot.add('Christmas cracker');
 		if (rng.roll(10)) loot.add(getChristmas2026ClueTable().roll());
 		for (const item of christmas2026ChaseItems) {
